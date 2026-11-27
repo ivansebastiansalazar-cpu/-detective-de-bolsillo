@@ -1,0 +1,9 @@
+{
+  "name": "Detective de bolsillo",
+  "short_name": "Carmen",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#17243a",
+  "theme_color": "#17243a",
+  "description": "Una pequeña detective interactiva para tu pantalla."
+}

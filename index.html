@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#17243a">
+<title>Carmen — Detective de bolsillo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#263b5b,#111b2c 75%);color:#fff;font-family:system-ui,sans-serif;min-height:100vh}
+main{max-width:520px;margin:auto;padding:18px 16px 28px;min-height:100vh;display:flex;flex-direction:column;gap:14px}
+header{text-align:center}h1{font-size:25px;margin:5px 0}header p{margin:0;color:#cbd5e1;font-size:13px}
+.stage{position:relative;flex:1;min-height:440px;max-height:650px;overflow:hidden;border:1px solid #ffffff2c;border-radius:25px;background:radial-gradient(circle at 75% 15%,#f8e9c9 0 32px,transparent 34px),linear-gradient(#1b2c47 0%,#34435a 75%,#26334a 100%);box-shadow:0 15px 45px #0005;touch-action:pan-y}
+.stars{position:absolute;inset:0;opacity:.55;background-image:radial-gradient(white 1px,transparent 1.5px),radial-gradient(#f4d28c 1px,transparent 1.5px);background-size:53px 61px,89px 83px;background-position:12px 7px,31px 27px}
+.ground{position:absolute;bottom:0;height:19%;width:100%;background:linear-gradient(#40516a,#1c2a40);border-top:1px solid #ffffff25}
+.tip{position:absolute;z-index:5;top:13px;left:12px;right:12px;padding:12px;border-radius:14px;background:#fff;color:#243249;font-size:14px;font-weight:650;box-shadow:0 5px 18px #0003}
+.pet{position:absolute;width:150px;height:240px;left:calc(50% - 75px);top:calc(100% - 270px);z-index:3;touch-action:none;user-select:none}
+.person{position:absolute;inset:0;transform-origin:center bottom}.shadow{position:absolute;bottom:0;left:15px;width:120px;height:14px;background:#0006;border-radius:50%;filter:blur(4px)}
+.hair{position:absolute;left:44px;top:35px;width:64px;height:58px;background:#38232a;border-radius:45%;z-index:2}.face{position:absolute;left:49px;top:45px;width:54px;height:64px;border-radius:45%;background:#efc39d;border:2px solid #7e4a46;z-index:3}.fringe{position:absolute;left:50px;top:40px;width:53px;height:23px;border-radius:50%;background:#38232a;z-index:4}
+.eye{position:absolute;top:72px;width:5px;height:7px;border-radius:50%;background:#30212a;z-index:5}.eye.l{left:64px}.eye.r{left:86px}.mouth{position:absolute;left:70px;top:94px;width:14px;height:6px;border-bottom:2px solid #8b3e49;border-radius:0 0 50% 50%;z-index:5}
+.hat{position:absolute;left:29px;top:10px;width:92px;height:42px;z-index:7}.crown{position:absolute;left:19px;top:0;width:55px;height:32px;background:linear-gradient(135deg,#e63b49,#a90f27);border-radius:48% 48% 8% 8%;transform:skew(-7deg);border:2px solid #78182a}.brim{position:absolute;left:0;top:28px;width:92px;height:12px;border-radius:50%;background:#9f1529;border:2px solid #741326}
+.coat{position:absolute;left:20px;top:102px;width:110px;height:112px;background:linear-gradient(100deg,#a9152b,#d52b3d 48%,#991326);clip-path:polygon(23% 0,77% 0,100% 100%,0 100%);z-index:2}.coat:before{content:"";position:absolute;left:42px;top:0;width:25px;height:100%;background:#f3d7bc;clip-path:polygon(0 0,100% 0,68% 100%,32% 100%)}
+.leg{position:absolute;top:202px;width:20px;height:23px;background:#202b3b;border-radius:4px 4px 8px 8px;z-index:1}.leg.l{left:48px}.leg.r{left:83px}.boot{position:absolute;top:220px;width:32px;height:12px;background:#111a29;border-radius:7px 3px 5px 5px;z-index:2}.boot.l{left:37px}.boot.r{left:77px}.arm{position:absolute;top:115px;width:20px;height:72px;background:#bd1d32;border-radius:14px;z-index:1}.arm.l{left:17px}.arm.r{right:14px}
+.pet.walking .person{animation:bob .28s ease-in-out infinite alternate}.pet.walking .leg.l,.pet.walking .boot.l{animation:step .28s ease-in-out infinite alternate;transform-origin:top center}.pet.walking .leg.r,.pet.walking .boot.r{animation:step .28s ease-in-out infinite alternate-reverse;transform-origin:top center}.pet.waving .arm.r{transform:rotate(-55deg);transform-origin:top center;animation:wave .5s ease-in-out 3}.pet.sleeping .eye{height:2px;top:76px}.pet.sleeping .mouth{width:10px;height:10px;left:72px;border:2px solid #8b3e49;border-radius:50%}.pet.surprised .mouth{width:10px;height:12px;left:72px;border:2px solid #8b3e49;border-radius:50%}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}button{border:1px solid #ffffff30;background:#ffffff13;color:#fff;border-radius:15px;padding:13px 10px;font-size:14px;font-weight:700}button:active{background:#ffffff30;transform:scale(.98)}.foot{text-align:center;color:#cbd5e1;font-size:12px;line-height:1.4}
+@keyframes bob{to{transform:translateY(-5px)}}@keyframes step{to{transform:rotate(24deg) translateY(-2px)}}@keyframes wave{50%{transform:rotate(-75deg)}}
+</style>
+</head>
+<body><main>
+<header><h1>🕵️‍♀️ Detective de bolsillo</h1><p>Tu pequeña exploradora, lista para nuevas pistas</p></header>
+<section class="stage" id="stage"><div class="stars"></div><div class="ground"></div><div class="tip" id="tip">¡Hola! Toca un botón o arrástrame para explorar.</div>
+<div class="pet" id="pet"><div class="person"><div class="shadow"></div><div class="leg l"></div><div class="leg r"></div><div class="boot l"></div><div class="boot r"></div><div class="arm l"></div><div class="arm r"></div><div class="coat"></div><div class="hair"></div><div class="face"></div><div class="fringe"></div><div class="eye l"></div><div class="eye r"></div><div class="mouth"></div><div class="hat"><div class="crown"></div><div class="brim"></div></div></div></div></section>
+<section class="controls"><button id="walk">🚶 Caminar</button><button id="hello">👋 Saludar</button><button id="clue">🔎 Investigar</button><button id="sleep">💤 Descansar</button><button id="stop">⏸️ Detener</button><button id="home">↩️ Volver al centro</button></section>
+<p class="foot">Puedes moverla con el dedo. Esta app funciona en su propia ventana; no aparece encima de otras aplicaciones.</p>
+</main>
+<script>
+const pet=document.querySelector('#pet'),stage=document.querySelector('#stage'),tip=document.querySelector('#tip');let x=0,y=0,dir=1,walking=false,drag=false,last=0,raf=0;
+function size(){return {w:stage.clientWidth,h:stage.clientHeight,pw:pet.offsetWidth,ph:pet.offsetHeight}}
+function place(){pet.style.left=x+'px';pet.style.top=y+'px'}
+function stop(){walking=false;cancelAnimationFrame(raf);pet.classList.remove('walking')}
+function say(t,c=''){pet.className='pet '+c;tip.textContent=t}
+function loop(t){if(!walking||drag)return;if(!last)last=t;let dt=Math.min((t-last)/1000,.04);last=t;let b=size();x+=dir*75*dt;if(x>=b.w-b.pw){x=b.w-b.pw;dir=-1;pet.style.transform='scaleX(-1)'}if(x<=0){x=0;dir=1;pet.style.transform='scaleX(1)'}place();raf=requestAnimationFrame(loop)}
+document.querySelector('#walk').onclick=()=>{if(walking){stop();say('Me detuve un momento.');return}stop();walking=true;last=0;pet.classList.add('walking');tip.textContent='¡A seguir las pistas!';raf=requestAnimationFrame(loop)};
+document.querySelector('#hello').onclick=()=>{stop();pet.style.transform='scaleX(1)';say('¡Hola! ¿Qué misterio resolveremos hoy?','waving')};
+document.querySelector('#clue').onclick=()=>{stop();say('Mmm… creo que encontré una pista.','surprised')};
+document.querySelector('#sleep').onclick=()=>{stop();say('Un descansito antes de la próxima aventura…','sleeping')};
+document.querySelector('#stop').onclick=()=>{stop();say('Aquí me quedo, vigilando.')};
+document.querySelector('#home').onclick=()=>{stop();let b=size();x=(b.w-b.pw)/2;y=b.h-b.ph-18;pet.style.transform='scaleX(1)';place();say('¡Lista para explorar!')};
+pet.addEventListener('pointerdown',e=>{drag=true;stop();pet.setPointerCapture(e.pointerId);let r=pet.getBoundingClientRect(),s=stage.getBoundingClientRect();pet.dataset.dx=e.clientX-r.left;pet.dataset.dy=e.clientY-r.top});
+pet.addEventListener('pointermove',e=>{if(!drag)return;let b=size(),s=stage.getBoundingClientRect();x=Math.max(0,Math.min(b.w-b.pw,e.clientX-s.left-+pet.dataset.dx));y=Math.max(0,Math.min(b.h-b.ph,e.clientY-s.top-+pet.dataset.dy));place()});
+pet.addEventListener('pointerup',()=>drag=false);pet.addEventListener('pointercancel',()=>drag=false);
+function init(){let b=size();x=(b.w-b.pw)/2;y=b.h-b.ph-18;place()}init();addEventListener('resize',()=>{let b=size();x=Math.min(x,b.w-b.pw);y=Math.min(y,b.h-b.ph);place()});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
